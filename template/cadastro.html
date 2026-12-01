@@ -76,6 +76,36 @@
           <textarea id="ingredientes" name="ingredientes" rows="3" cols="40" maxlength="200"></textarea>
         </p>
 
+        <!-- CAMPO EXTRA: consulta de CEP. O endereço vem da ViaCEP, por isso os campos são só leitura. -->
+        <fieldset>
+          <legend>Endereço da equipe</legend>
+          <p>
+            <label for="cep">CEP</label><br>
+            <!-- maxlength e inputmode ajudam no celular: o usuário vê só números e não passa de 8 caracteres. -->
+            <input type="text" id="cep" name="cep" maxlength="8" inputmode="numeric" placeholder="00000000">
+            <!-- type="button" evita que o "Buscar" envie o formulário antes da hora. -->
+            <button type="button" id="btn-buscar-cep">Buscar</button>
+          </p>
+          <p>
+            <label for="logradouro">Logradouro</label><br>
+            <input type="text" id="logradouro" name="logradouro" readonly>
+          </p>
+          <p>
+            <label for="bairro">Bairro</label><br>
+            <input type="text" id="bairro" name="bairro" readonly>
+          </p>
+          <p>
+            <label for="cidade">Cidade</label><br>
+            <input type="text" id="cidade" name="cidade" readonly>
+          </p>
+          <p>
+            <label for="uf">UF</label><br>
+            <input type="text" id="uf" name="uf" readonly>
+          </p>
+          <!-- role="alert" faz o leitor de tela avisar a mensagem de erro assim que ela aparecer. -->
+          <div id="mensagem" role="alert"></div>
+        </fieldset>
+
         <!-- CAMPO 6: alérgenos. Cada um tem um checkbox (contém?) e dois radios (trocar ou remover) -->
         <fieldset>
           <legend>Alérgenos presentes</legend>
