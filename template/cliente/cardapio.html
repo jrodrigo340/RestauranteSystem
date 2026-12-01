@@ -15,7 +15,7 @@
       <ul>
         <li><a href="../index.html">Início</a></li>
         <li><a href="cardapio.html" aria-current="page">Cardápio</a></li>
-        <li><a href="../cliente_pedidos.html">Meus Pedidos</a></li>
+        <li><a href="meus-pedidos.html">Meus Pedidos</a></li>
         <li><a href="../sobre.html">Sobre</a></li>
       </ul>
     </nav>
@@ -25,6 +25,8 @@
     <section>
       <h2>Cardápio</h2>
       <p>Os pratos abaixo vêm da lista salva no navegador.</p>
+      <p id="resumo-pedido">Nenhum pedido aberto ainda.</p>
+      <p><a href="meus-pedidos.html">Ver meus pedidos</a></p>
 
       <div id="cardapio"></div>
       <p id="mensagem-cardapio" class="mensagem" role="alert">Nenhum prato cadastrado ainda</p>
@@ -37,6 +39,7 @@
   </footer>
 
   <script src="../js/armazenamento.js"></script>
+  <script src="../js/pedidos.js"></script>
   <script src="../js/cardapio.js"></script>
 
 </body>

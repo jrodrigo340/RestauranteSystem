@@ -139,6 +139,14 @@
     artigo.appendChild(criarParagrafo('Categoria: ' + (prato.categoria || 'não informada')));
     artigo.appendChild(criarParagrafo('Alérgenos: ' + listaDeAlergenos(prato)));
 
+    var botao = document.createElement('button');
+    botao.type = 'button';
+    botao.textContent = 'Adicionar ao pedido';
+    botao.dataset.acao = 'adicionar';
+    botao.dataset.nome = prato.nome;
+    botao.dataset.preco = prato.preco;
+    artigo.appendChild(botao);
+
     return artigo;
   }
 
@@ -169,6 +177,33 @@
     pratos.forEach(function (prato) {
       container.appendChild(criarCartao(prato));
     });
+
+    // O preço vem do dado salvo no botão, nunca de um texto lido na tela.
+    container.addEventListener('click', function (evento) {
+      var botao = evento.target.closest('button[data-acao="adicionar"]');
+
+      if (!botao) {
+        return;
+      }
+
+      pedidos.adicionarItem(botao.dataset.nome, botao.dataset.preco);
+      var textoOriginal = botao.textContent;
+      botao.textContent = 'Adicionado!';
+      setTimeout(function () {
+        botao.textContent = textoOriginal;
+      }, 700);
+      atualizarResumo();
+    });
+
+    atualizarResumo();
+  }
+
+  function atualizarResumo() {
+    var resumo = document.getElementById('resumo-pedido');
+
+    if (resumo) {
+      resumo.textContent = pedidos.textoResumo();
+    }
   }
 
   document.addEventListener('DOMContentLoaded', iniciarCardapio);
