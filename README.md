@@ -173,3 +173,22 @@ Se você enviou uma senha por engano, **avise o coordenador na hora**. Apagar o 
 8. Deu conflito ou dúvida? Pare e pergunte!
 9. <img width="1174" height="482" alt="Captura de tela 2026-11-18 184524" src="https://github.com/user-attachments/assets/2231295b-57fe-4305-b857-b36a8b53a224" />
 <img width="1599" height="766" alt="Captura de tela 2026-11-18 184515" src="https://github.com/user-attachments/assets/d2cf75bc-eab8-45f5-914d-2550db9167bf" />
+
+## 9. Testes da consulta de CEP
+
+Preencha a tabela depois de testar cada caso no Thunder Client e no navegador.
+
+| CEP testado | Status HTTP | Resposta | Resultado na tela |
+|---|---|---|---|
+| Válido: preencher após testar | preencher após testar | preencher após testar | preencher após testar |
+| Inexistente: preencher após testar | preencher após testar | preencher após testar | preencher após testar |
+| Incompleto: preencher após testar | preencher após testar | preencher após testar | preencher após testar |
+| Sem internet: preencher após testar | preencher após testar | preencher após testar | preencher após testar |
+
+### Prints do Thunder Client
+
+Cole aqui os prints dos testes feitos no Thunder Client:
+
+```
+preencher após testar
+```
