@@ -14,15 +14,20 @@
     }
   }
 
-  function lerLista(chave, listaPadrao) {
+  function chaveExiste(chave) {
+    try {
+      return localStorage.getItem(chave) !== null;
+    } catch (erro) {
+      return false;
+    }
+  }
+
+  function lerLista(chave) {
     try {
       var dados = localStorage.getItem(chave);
 
-      // Se a chave nunca existiu, gravamos a lista inicial para não repetir a cópia em todo arquivo.
       if (dados === null) {
-        var padrao = listaPadrao || [];
-        salvarLista(chave, padrao);
-        return padrao.slice();
+        return [];
       }
 
       var lista = JSON.parse(dados);
@@ -34,6 +39,7 @@
     }
   }
 
+  window.chaveExiste = chaveExiste;
   window.lerLista = lerLista;
   window.salvarLista = salvarLista;
 })();

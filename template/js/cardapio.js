@@ -150,7 +150,12 @@
       return;
     }
 
-    var pratos = lerLista('pratos', PRATOS_INICIAIS);
+    // Só gravamos os pratos iniciais se a chave nunca existiu. Assim, remover todos os pratos não traz a lista de volta.
+    if (!chaveExiste('pratos')) {
+      salvarLista('pratos', PRATOS_INICIAIS);
+    }
+
+    var pratos = lerLista('pratos');
 
     // Usamos textContent para limpar, e createElement para montar: nunca misturamos texto do usuário em HTML.
     container.textContent = '';
