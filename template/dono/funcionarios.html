@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Funcionários - Restaurante Sabor da Casa</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/dono.css">
+</head>
+<body>
+
+  <header>
+    <h1>Restaurante Sabor da Casa</h1>
+    <nav aria-label="Menu do funcionário">
+      <ul>
+        <li><a href="../index.html">Início</a></li>
+        <li><a href="../dono.html">Painel</a></li>
+        <li><a href="pratos.html">Pratos</a></li>
+        <li><a href="funcionarios.html" aria-current="page">Funcionários</a></li>
+        <li><a href="../sobre.html">Sobre</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Não há login nesta etapa: esta área só separa telas, não protege dados. -->
+    <section>
+      <h2>Cadastrar funcionário</h2>
+      <p>Busque o CEP antes de salvar. O endereço vem da ViaCEP e não pode ser digitado.</p>
+
+      <form id="form-funcionario" novalidate>
+        <p>
+          <label for="nome-funcionario">Nome completo *</label>
+          <input type="text" id="nome-funcionario" name="nome" required maxlength="80">
+        </p>
+
+        <p>
+          <label for="email-funcionario">E-mail *</label>
+          <input type="email" id="email-funcionario" name="email" required maxlength="80">
+        </p>
+
+        <p>
+          <label for="telefone-funcionario">Telefone *</label>
+          <input type="tel" id="telefone-funcionario" name="telefone" required maxlength="20">
+        </p>
+
+        <p>
+          <label for="cargo-funcionario">Cargo *</label>
+          <select id="cargo-funcionario" name="cargo" required>
+            <option value="">Escolha um cargo</option>
+            <option value="garçom">Garçom</option>
+            <option value="cozinheiro">Cozinheiro</option>
+            <option value="caixa">Caixa</option>
+            <option value="gerente">Gerente</option>
+          </select>
+        </p>
+
+        <p>
+          <label for="data-admissao">Data de admissão *</label>
+          <input type="date" id="data-admissao" name="dataAdmissao" required>
+        </p>
+
+        <fieldset>
+          <legend>Endereço</legend>
+          <p>
+            <label for="cep-funcionario">CEP</label>
+            <input type="text" id="cep-funcionario" name="cep" maxlength="8" inputmode="numeric" placeholder="00000000">
+            <button type="button" id="btn-buscar-cep-funcionario">Buscar</button>
+          </p>
+          <p>
+            <label for="logradouro-funcionario">Logradouro</label>
+            <input type="text" id="logradouro-funcionario" name="logradouro" readonly>
+          </p>
+          <p>
+            <label for="bairro-funcionario">Bairro</label>
+            <input type="text" id="bairro-funcionario" name="bairro" readonly>
+          </p>
+          <p>
+            <label for="cidade-funcionario">Cidade</label>
+            <input type="text" id="cidade-funcionario" name="cidade" readonly>
+          </p>
+          <p>
+            <label for="uf-funcionario">UF</label>
+            <input type="text" id="uf-funcionario" name="uf" readonly>
+          </p>
+          <p>
+            <label for="numero-funcionario">Número *</label>
+            <input type="text" id="numero-funcionario" name="numero" required maxlength="10">
+          </p>
+          <p>
+            <label for="complemento-funcionario">Complemento</label>
+            <input type="text" id="complemento-funcionario" name="complemento" maxlength="60">
+          </p>
+        </fieldset>
+
+        <p>
+          <button type="submit">Cadastrar funcionário</button>
+        </p>
+      </form>
+
+      <p id="mensagem-funcionario" class="mensagem" role="alert"></p>
+    </section>
+
+    <section>
+      <h2>Funcionários cadastrados</h2>
+      <table>
+        <caption>Lista salva no navegador</caption>
+        <thead>
+          <tr>
+            <th scope="col">Nome</th>
+            <th scope="col">E-mail</th>
+            <th scope="col">Cargo</th>
+            <th scope="col">Cidade</th>
+            <th scope="col">Ações</th>
+          </tr>
+        </thead>
+        <tbody id="lista-funcionarios">
+          <tr><td class="vazio" colspan="5">Nenhum funcionário cadastrado ainda.</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Restaurante Sabor da Casa</p>
+    <p><a href="https://github.com/jrodrigo340/RestauranteSystem" target="_blank" rel="noopener noreferrer">GitHub do projeto</a></p>
+  </footer>
+
+  <script src="../js/armazenamento.js"></script>
+  <script src="../js/cep.js"></script>
+  <script src="../js/funcionarios.js"></script>
+
+</body>
+</html>
