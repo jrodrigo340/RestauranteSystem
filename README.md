@@ -253,5 +253,5 @@ Como vários commits foram enviados juntos, os horários abaixo registram a sequ
 | 29/11, 23h47 | `f0e53f4` | Padroniza o layout por área. |
 | 30/11, 00h52 | `c0be07f` | Remove os arquivos antigos do template. |
 | 30/11, 02h40 | `2e57d15` | Documenta a estrutura do projeto no README. |
-| 30/11, 03h05 | neste commit | Adiciona as novas funções e este relatório de mudanças no README. |
+| 30/11, 23h33 | neste commit | Adiciona este relatório de mudanças no README. |
 
