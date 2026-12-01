@@ -472,8 +472,26 @@
     document.getElementById('uf').value = dados.uf || '';
   }
 
+  function mostrarCarregando(estaBuscando) {
+    var botao = document.getElementById('btn-buscar-cep');
+
+    botao.disabled = estaBuscando;
+    botao.textContent = estaBuscando ? 'Buscando...' : 'Buscar';
+
+    if (estaBuscando) {
+      mostrarMensagem('Buscando...');
+    }
+  }
+
   // async/await deixa a espera da API mais parecida com uma leitura linear.
   async function buscarCep() {
+    var botao = document.getElementById('btn-buscar-cep');
+
+    // Se já há uma busca andando, o botão está desabilitado e não deve repetir a chamada.
+    if (botao.disabled) {
+      return;
+    }
+
     var cep = document.getElementById('cep').value.replace(/\D/g, '');
 
     // Cada busca começa do zero: nada de mensagem ou endereço da consulta anterior.
@@ -488,6 +506,8 @@
     }
 
     try {
+      mostrarCarregando(true);
+
       var resposta = await fetch('https://viacep.com.br/ws/' + cep + '/json/');
 
       if (!resposta.ok) {
@@ -504,15 +524,31 @@
       }
 
       preencherEndereco(dados);
+      mostrarMensagem('Endereço encontrado.');
     } catch (erro) {
       // O catch pega falta de internet, falha no fetch e também um HTTP 400 inesperado.
       // A mensagem vai para a tela, porque o usuário pode não olhar o console.
       mostrarMensagem('Não foi possível consultar o CEP. Verifique a conexão e tente de novo.');
+    } finally {
+      // O finally roda mesmo se deu erro: assim o botão nunca fica travado em "Buscando...".
+      mostrarCarregando(false);
     }
   }
 
   function iniciarConsultaCep() {
-    document.getElementById('btn-buscar-cep').addEventListener('click', buscarCep);
+    var campoCep = document.getElementById('cep');
+    var botaoBuscar = document.getElementById('btn-buscar-cep');
+
+    botaoBuscar.addEventListener('click', buscarCep);
+
+    // O campo está dentro de um formulário, então o Enter poderia enviar tudo.
+    // Chamamos buscarCep() direto e impedimos esse envio.
+    campoCep.addEventListener('keydown', function (evento) {
+      if (evento.key === 'Enter') {
+        evento.preventDefault();
+        buscarCep();
+      }
+    });
   }
 
   document.addEventListener('DOMContentLoaded', function () {
