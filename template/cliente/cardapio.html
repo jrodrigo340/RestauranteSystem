@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cardápio - Restaurante Sabor da Casa</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/cliente.css">
+</head>
+<body>
+
+  <header>
+    <h1>Restaurante Sabor da Casa</h1>
+    <nav aria-label="Menu do cliente">
+      <ul>
+        <li><a href="../index.html">Início</a></li>
+        <li><a href="cardapio.html" aria-current="page">Cardápio</a></li>
+        <li><a href="../cliente_pedidos.html">Meus Pedidos</a></li>
+        <li><a href="../sobre.html">Sobre</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Cardápio</h2>
+      <p>Os pratos abaixo vêm da lista salva no navegador.</p>
+
+      <div id="cardapio"></div>
+      <p id="mensagem-cardapio" class="mensagem" role="alert">Nenhum prato cadastrado ainda</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Restaurante Sabor da Casa</p>
+    <p><a href="https://github.com/jrodrigo340/RestauranteSystem" target="_blank" rel="noopener noreferrer">GitHub do projeto</a></p>
+  </footer>
+
+  <script src="../js/armazenamento.js"></script>
+  <script src="../js/cardapio.js"></script>
+
+</body>
+</html>
