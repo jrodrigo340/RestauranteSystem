@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pratos - Restaurante Sabor da Casa</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/dono.css">
+</head>
+<body>
+
+  <header>
+    <h1>Restaurante Sabor da Casa</h1>
+    <nav aria-label="Menu do funcionário">
+      <ul>
+        <li><a href="../index.html">Início</a></li>
+        <li><a href="painel.html">Painel</a></li>
+        <li><a href="pratos.html" aria-current="page">Pratos</a></li>
+        <li><a href="funcionarios.html">Funcionários</a></li>
+        <li><a href="../sobre.html">Sobre</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Não há login nesta etapa: esta área só separa telas, não protege dados. -->
+    <section>
+      <h2>Cadastrar prato</h2>
+      <p>Preencha os campos abaixo. Os erros aparecem na tela, sem usar alert.</p>
+
+      <form id="form-prato" novalidate>
+        <p>
+          <label for="nome-prato">Nome do prato *</label>
+          <input type="text" id="nome-prato" name="nome" required minlength="3" maxlength="60">
+        </p>
+
+        <p>
+          <label for="preco-prato">Preço (R$) *</label>
+          <input type="number" id="preco-prato" name="preco" min="0.01" max="500" step="0.01" required>
+        </p>
+
+        <p>
+          <label for="categoria-prato">Categoria *</label>
+          <select id="categoria-prato" name="categoria" required>
+            <option value="">Escolha uma categoria</option>
+            <option value="Entradas">Entradas</option>
+            <option value="Pratos principais">Pratos principais</option>
+            <option value="Sobremesas">Sobremesas</option>
+            <option value="Bebidas">Bebidas</option>
+          </select>
+        </p>
+
+        <p>
+          <label for="descricao-prato">Descrição *</label>
+          <textarea id="descricao-prato" name="descricao" rows="3" required minlength="10" maxlength="200"></textarea>
+        </p>
+
+        <fieldset>
+          <legend>Alérgenos presentes</legend>
+          <p>Marque o alérgeno e escolha o que pode ser feito com ele.</p>
+
+          <fieldset data-alergeno="glúten">
+            <legend>Glúten</legend>
+            <input type="checkbox" id="alergeno-gluten" name="alergeno-gluten">
+            <label for="alergeno-gluten">Contém glúten</label>
+            <input type="radio" id="gluten-trocar" name="gluten-acao" value="trocar" disabled>
+            <label for="gluten-trocar">Pode trocar</label>
+            <input type="radio" id="gluten-remover" name="gluten-acao" value="remover" disabled>
+            <label for="gluten-remover">Apenas remover</label>
+          </fieldset>
+
+          <fieldset data-alergeno="leite">
+            <legend>Leite</legend>
+            <input type="checkbox" id="alergeno-leite" name="alergeno-leite">
+            <label for="alergeno-leite">Contém leite</label>
+            <input type="radio" id="leite-trocar" name="leite-acao" value="trocar" disabled>
+            <label for="leite-trocar">Pode trocar</label>
+            <input type="radio" id="leite-remover" name="leite-acao" value="remover" disabled>
+            <label for="leite-remover">Apenas remover</label>
+          </fieldset>
+
+          <fieldset data-alergeno="ovo">
+            <legend>Ovo</legend>
+            <input type="checkbox" id="alergeno-ovo" name="alergeno-ovo">
+            <label for="alergeno-ovo">Contém ovo</label>
+            <input type="radio" id="ovo-trocar" name="ovo-acao" value="trocar" disabled>
+            <label for="ovo-trocar">Pode trocar</label>
+            <input type="radio" id="ovo-remover" name="ovo-acao" value="remover" disabled>
+            <label for="ovo-remover">Apenas remover</label>
+          </fieldset>
+
+          <fieldset data-alergeno="peixe">
+            <legend>Peixe</legend>
+            <input type="checkbox" id="alergeno-peixe" name="alergeno-peixe">
+            <label for="alergeno-peixe">Contém peixe</label>
+            <input type="radio" id="peixe-trocar" name="peixe-acao" value="trocar" disabled>
+            <label for="peixe-trocar">Pode trocar</label>
+            <input type="radio" id="peixe-remover" name="peixe-acao" value="remover" disabled>
+            <label for="peixe-remover">Apenas remover</label>
+          </fieldset>
+
+          <fieldset data-alergeno="amendoim">
+            <legend>Amendoim</legend>
+            <input type="checkbox" id="alergeno-amendoim" name="alergeno-amendoim">
+            <label for="alergeno-amendoim">Contém amendoim</label>
+            <input type="radio" id="amendoim-trocar" name="amendoim-acao" value="trocar" disabled>
+            <label for="amendoim-trocar">Pode trocar</label>
+            <input type="radio" id="amendoim-remover" name="amendoim-acao" value="remover" disabled>
+            <label for="amendoim-remover">Apenas remover</label>
+          </fieldset>
+        </fieldset>
+
+        <p>
+          <button type="submit">Cadastrar prato</button>
+        </p>
+      </form>
+
+      <p id="mensagem-pratos" class="mensagem" role="alert"></p>
+    </section>
+
+    <section>
+      <h2>Pratos cadastrados</h2>
+      <table>
+        <caption>Lista salva no navegador</caption>
+        <thead>
+          <tr>
+            <th scope="col">Nome</th>
+            <th scope="col">Categoria</th>
+            <th scope="col">Preço</th>
+            <th scope="col">Alérgenos</th>
+            <th scope="col">Ações</th>
+          </tr>
+        </thead>
+        <tbody id="lista-pratos">
+          <tr><td class="vazio" colspan="5">Nenhum prato cadastrado ainda.</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Restaurante Sabor da Casa</p>
+    <p><a href="https://github.com/jrodrigo340/RestauranteSystem" target="_blank" rel="noopener noreferrer">GitHub do projeto</a></p>
+  </footer>
+
+  <script src="../js/armazenamento.js"></script>
+  <script src="../js/pratos.js"></script>
+
+</body>
+</html>

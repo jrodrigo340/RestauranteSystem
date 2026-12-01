@@ -173,3 +173,52 @@ Se você enviou uma senha por engano, **avise o coordenador na hora**. Apagar o 
 8. Deu conflito ou dúvida? Pare e pergunte!
 9. <img width="1174" height="482" alt="Captura de tela 2026-11-18 184524" src="https://github.com/user-attachments/assets/2231295b-57fe-4305-b857-b36a8b53a224" />
 <img width="1599" height="766" alt="Captura de tela 2026-11-18 184515" src="https://github.com/user-attachments/assets/d2cf75bc-eab8-45f5-914d-2550db9167bf" />
+
+## 9. Testes da consulta de CEP
+
+Preencha a tabela depois de testar cada caso no Thunder Client e no navegador.
+
+| CEP testado | Status HTTP | Resposta | Resultado na tela |
+|---|---|---|---|
+| Válido: preencher após testar | preencher após testar | preencher após testar | preencher após testar |
+| Inexistente: preencher após testar | preencher após testar | preencher após testar | preencher após testar |
+| Incompleto: preencher após testar | preencher após testar | preencher após testar | preencher após testar |
+| Sem internet: preencher após testar | preencher após testar | preencher após testar | preencher após testar |
+
+### Prints do Thunder Client
+
+Cole aqui os prints dos testes feitos no Thunder Client:
+
+```
+preencher após testar
+```
+
+## 10. Estrutura do projeto
+
+```
+template/
+├── index.html              ← página inicial
+├── sobre.html              ← texto e equipe do projeto
+├── cliente/
+│   ├── cardapio.html       ← cardápio e botão de adicionar itens
+│   └── meus-pedidos.html   ← pedido aberto, envio e limpeza
+├── dono/
+│   ├── painel.html         ← pedidos enviados e histórico
+│   ├── pratos.html         ← cadastro de pratos
+│   └── funcionarios.html   ← cadastro de funcionários com CEP
+├── css/
+│   ├── base.css            ← cores, botões, formulários e tabelas
+│   ├── cliente.css         ← ajustes da área do cliente
+│   ├── dono.css            ← ajustes da área do dono
+│   └── sobreStyle.css      ← ajustes da página sobre
+└── js/
+    ├── armazenamento.js    ← único arquivo que acessa o localStorage
+    ├── cardapio.js         ← lê os pratos e monta os cartões
+    ├── cep.js              ← consulta de CEP para qualquer formulário
+    ├── funcionarios.js     ← cadastro e remoção de funcionários
+    ├── pedidos.js          ← pedidos com status aberto, enviado e finalizado
+    └── pratos.js           ← cadastro e remoção de pratos
+```
+
+Os dados ficam salvos no navegador nas chaves `pratos`, `pedidos` e `funcionarios`.
+**Não existe login nesta etapa:** as pastas `cliente/` e `dono/` só separam telas; elas não protegem dados.

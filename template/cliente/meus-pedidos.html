@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meus Pedidos - Restaurante Sabor da Casa</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/cliente.css">
+</head>
+<body>
+
+  <header>
+    <h1>Restaurante Sabor da Casa</h1>
+    <nav aria-label="Menu do cliente">
+      <ul>
+        <li><a href="../index.html">Início</a></li>
+        <li><a href="cardapio.html">Cardápio</a></li>
+        <li><a href="meus-pedidos.html" aria-current="page">Meus Pedidos</a></li>
+        <li><a href="../sobre.html">Sobre</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Resumo do pedido</h2>
+
+      <p>
+        <label for="mesa-pedido">Mesa</label>
+        <input type="text" id="mesa-pedido" name="mesa" maxlength="20" value="Mesa 1">
+        <button type="button" id="btn-salvar-mesa">Salvar mesa</button>
+      </p>
+
+      <table>
+        <caption>Itens do pedido aberto</caption>
+        <thead>
+          <tr>
+            <th scope="col">Produto</th>
+            <th scope="col">Quantidade</th>
+            <th scope="col">Valor unitário</th>
+            <th scope="col">Subtotal</th>
+          </tr>
+        </thead>
+        <tbody id="itens-pedido">
+          <tr><td class="vazio" colspan="4">Nenhum pedido aberto no momento.</td></tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row" colspan="3">Total</th>
+            <td id="total-pedido"><strong>R$ 0,00</strong></td>
+          </tr>
+        </tfoot>
+      </table>
+
+      <div class="acoes">
+        <a href="cardapio.html">Voltar ao cardápio</a>
+        <button type="button" id="btn-enviar">Enviar pedido para a mesa</button>
+        <button type="button" id="btn-limpar">Limpar pedido</button>
+      </div>
+
+      <p id="mensagem-pedido" class="mensagem" role="alert"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Restaurante Sabor da Casa</p>
+    <p><a href="https://github.com/jrodrigo340/RestauranteSystem" target="_blank" rel="noopener noreferrer">GitHub do projeto</a></p>
+  </footer>
+
+  <script src="../js/armazenamento.js"></script>
+  <script src="../js/pedidos.js"></script>
+
+</body>
+</html>

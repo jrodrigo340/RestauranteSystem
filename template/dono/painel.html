@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel - Restaurante Sabor da Casa</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/dono.css">
+</head>
+<body>
+
+  <header>
+    <h1>Restaurante Sabor da Casa</h1>
+    <nav aria-label="Menu do funcionário">
+      <ul>
+        <li><a href="../index.html">Início</a></li>
+        <li><a href="painel.html" aria-current="page">Painel</a></li>
+        <li><a href="pratos.html">Pratos</a></li>
+        <li><a href="funcionarios.html">Funcionários</a></li>
+        <li><a href="../sobre.html">Sobre</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Não há login nesta etapa: este painel só separa telas, não protege dados. -->
+    <section>
+      <h2>Pedidos enviados</h2>
+
+      <table>
+        <caption>Pedidos aguardando preparo</caption>
+        <thead>
+          <tr>
+            <th scope="col">Mesa</th>
+            <th scope="col">Itens</th>
+            <th scope="col">Total</th>
+            <th scope="col">Data/hora</th>
+            <th scope="col">Ações</th>
+          </tr>
+        </thead>
+        <tbody id="pedidos-enviados">
+          <tr><td class="vazio" colspan="5">Nenhum pedido enviado no momento.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Histórico</h2>
+
+      <table>
+        <caption>Pedidos finalizados</caption>
+        <thead>
+          <tr>
+            <th scope="col">Mesa</th>
+            <th scope="col">Itens</th>
+            <th scope="col">Total</th>
+            <th scope="col">Finalizado em</th>
+          </tr>
+        </thead>
+        <tbody id="historico-pedidos">
+          <tr><td class="vazio" colspan="4">Nenhum pedido finalizado ainda.</td></tr>
+        </tbody>
+      </table>
+
+      <p id="mensagem-painel" class="mensagem" role="alert"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Restaurante Sabor da Casa</p>
+    <p><a href="https://github.com/jrodrigo340/RestauranteSystem" target="_blank" rel="noopener noreferrer">GitHub do projeto</a></p>
+  </footer>
+
+  <script src="../js/armazenamento.js"></script>
+  <script src="../js/pedidos.js"></script>
+
+</body>
+</html>
