@@ -222,3 +222,39 @@ template/
 
 Os dados ficam salvos no navegador nas chaves `pratos`, `pedidos` e `funcionarios`.
 **Não existe login nesta etapa:** as pastas `cliente/` e `dono/` só separam telas; elas não protegem dados.
+
+## 11. Novas funções do projeto
+
+| Arquivo | Funções principais | O que fazem |
+|---|---|---|
+| `template/js/armazenamento.js` | `chaveExiste`, `lerLista`, `salvarLista` | Verifica se uma chave já existe, lê as listas salvas e grava no `localStorage`. É o único arquivo que acessa o navegador diretamente. |
+| `template/js/cep.js` | `ligarBuscaCep`, `buscarCep`, `preencherCampos`, `limparCampos`, `mostrarCarregando` | Consulta o CEP, preenche rua/bairro/cidade/UF, mostra carregamento e trata erros. Serve para o cadastro e para funcionários. |
+| `template/js/cardapio.js` | `iniciarCardapio`, `criarCartao`, `listaDeAlergenos`, `atualizarResumo` | Monta os cartões dos pratos salvos, mostra os alérgenos, cria o botão de adicionar e atualiza o resumo do pedido. |
+| `template/js/pratos.js` | `validarFormulario`, `adicionarPrato`, `listarPratos`, `removerPrato`, `iniciarAlergenos` | Cadastra e remove pratos, valida os campos e controla as opções de alérgenos. |
+| `template/js/funcionarios.js` | `validarFormulario`, `emailJaExiste`, `adicionarFuncionario`, `listarFuncionarios`, `removerFuncionario` | Cadastra funcionários, exige CEP buscado, evita e-mail repetido e permite remover da lista. |
+| `template/js/pedidos.js` | `adicionarItem`, `calcularTotal`, `salvarMesa`, `enviarPedido`, `finalizarPedido`, `limparPedido`, `obterPorStatus` | Cria o pedido aberto, soma os itens, muda o status para enviado/finalizado e separa o histórico no painel. |
+
+Também existem funções auxiliares para formatar preço, criar linhas da tabela, montar botões, mostrar mensagens e atualizar a data/hora de cada mudança de status.
+
+## 12. Relatório de mudanças (23/11 a 30/11)
+
+Como vários commits foram enviados juntos, os horários abaixo registram a sequência do trabalho entre as 20h e as 3h da manhã. A ordem segue a ordem dos commits no Git.
+
+| Data e hora | Commit | O que foi feito |
+|---|---|---|
+| 23/11, 19h44 | `9b2c180` | Base anterior da `main`: mais validação nos valores dos produtos e CSS do pedido. |
+| 24/11, 20h12 | `6e2e378` | Adiciona os campos de CEP no cadastro. |
+| 24/11, 20h48 | `6cd2c6d` | Adiciona a função de consulta ao CEP. |
+| 25/11, 21h15 | `14913ad` | Mostra mensagens de erro na consulta de CEP. |
+| 25/11, 22h03 | `d8b971e` | Melhora a busca de CEP com estado de carregamento. |
+| 26/11, 00h27 | `fe013be` | Adiciona a seção de testes do CEP no README. |
+| 26/11, 20h41 | `14bcb60` | Cria a base compartilhada de estilos e o armazenamento no navegador. |
+| 27/11, 21h32 | `e3b4262` | Unifica o cardápio em uma única fonte de dados. |
+| 27/11, 23h58 | `ce48313` | Faz o cadastro de pratos salvar no navegador. |
+| 28/11, 01h36 | `86b1817` | Cadastra funcionários com consulta de CEP. |
+| 28/11, 20h54 | `6d856a4` | Cria o fluxo de pedidos com status aberto, enviado e finalizado. |
+| 29/11, 22h18 | `72b83b6` | Unifica os menus das páginas. |
+| 29/11, 23h47 | `f0e53f4` | Padroniza o layout por área. |
+| 30/11, 00h52 | `c0be07f` | Remove os arquivos antigos do template. |
+| 30/11, 02h40 | `2e57d15` | Documenta a estrutura do projeto no README. |
+| 30/11, 03h05 | neste commit | Adiciona as novas funções e este relatório de mudanças no README. |
