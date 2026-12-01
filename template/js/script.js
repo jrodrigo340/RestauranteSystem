@@ -454,6 +454,17 @@
     carregarCardapioDono();
   }
 
+  function mostrarMensagem(texto) {
+    document.getElementById('mensagem').textContent = texto;
+  }
+
+  function limparEndereco() {
+    document.getElementById('logradouro').value = '';
+    document.getElementById('bairro').value = '';
+    document.getElementById('cidade').value = '';
+    document.getElementById('uf').value = '';
+  }
+
   function preencherEndereco(dados) {
     document.getElementById('logradouro').value = dados.logradouro || '';
     document.getElementById('bairro').value = dados.bairro || '';
@@ -465,27 +476,39 @@
   async function buscarCep() {
     var cep = document.getElementById('cep').value.replace(/\D/g, '');
 
+    // Cada busca começa do zero: nada de mensagem ou endereço da consulta anterior.
+    mostrarMensagem('');
+    limparEndereco();
+
     // Com menos de 8 dígitos a ViaCEP pode responder HTTP 400.
-    // Validamos antes para não depender de um erro da API.
+    // Validamos antes do fetch para avisar o usuário sem depender da API.
     if (cep.length !== 8) {
+      mostrarMensagem('Digite os 8 números do CEP antes de buscar.');
       return;
     }
 
-    var resposta = await fetch('https://viacep.com.br/ws/' + cep + '/json/');
+    try {
+      var resposta = await fetch('https://viacep.com.br/ws/' + cep + '/json/');
 
-    if (!resposta.ok) {
-      throw new Error('Falha na consulta: HTTP ' + resposta.status);
+      if (!resposta.ok) {
+        throw new Error('Falha na consulta: HTTP ' + resposta.status);
+      }
+
+      var dados = await resposta.json();
+
+      // CEP válido, mas inexistente, volta HTTP 200 com {"erro": true}.
+      // Por isso checar somente resposta.ok não basta.
+      if (dados.erro) {
+        mostrarMensagem('CEP não encontrado. Confira o número digitado.');
+        return;
+      }
+
+      preencherEndereco(dados);
+    } catch (erro) {
+      // O catch pega falta de internet, falha no fetch e também um HTTP 400 inesperado.
+      // A mensagem vai para a tela, porque o usuário pode não olhar o console.
+      mostrarMensagem('Não foi possível consultar o CEP. Verifique a conexão e tente de novo.');
     }
-
-    var dados = await resposta.json();
-
-    // CEP válido, mas inexistente, volta HTTP 200 com {"erro": true}.
-    // Por isso checar somente resposta.ok não basta.
-    if (dados.erro) {
-      return;
-    }
-
-    preencherEndereco(dados);
   }
 
   function iniciarConsultaCep() {
