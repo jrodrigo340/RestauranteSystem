@@ -454,8 +454,51 @@
     carregarCardapioDono();
   }
 
+  function preencherEndereco(dados) {
+    document.getElementById('logradouro').value = dados.logradouro || '';
+    document.getElementById('bairro').value = dados.bairro || '';
+    document.getElementById('cidade').value = dados.localidade || '';
+    document.getElementById('uf').value = dados.uf || '';
+  }
+
+  // async/await deixa a espera da API mais parecida com uma leitura linear.
+  async function buscarCep() {
+    var cep = document.getElementById('cep').value.replace(/\D/g, '');
+
+    // Com menos de 8 dígitos a ViaCEP pode responder HTTP 400.
+    // Validamos antes para não depender de um erro da API.
+    if (cep.length !== 8) {
+      return;
+    }
+
+    var resposta = await fetch('https://viacep.com.br/ws/' + cep + '/json/');
+
+    if (!resposta.ok) {
+      throw new Error('Falha na consulta: HTTP ' + resposta.status);
+    }
+
+    var dados = await resposta.json();
+
+    // CEP válido, mas inexistente, volta HTTP 200 com {"erro": true}.
+    // Por isso checar somente resposta.ok não basta.
+    if (dados.erro) {
+      return;
+    }
+
+    preencherEndereco(dados);
+  }
+
+  function iniciarConsultaCep() {
+    document.getElementById('btn-buscar-cep').addEventListener('click', buscarCep);
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     var pagina = document.body.dataset.page;
+
+    if (document.getElementById('cep')) {
+      iniciarConsultaCep();
+      return;
+    }
 
     if (pagina === 'cardapio') {
       iniciarCardapioCliente();
